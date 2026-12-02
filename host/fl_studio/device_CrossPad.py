@@ -82,7 +82,9 @@ ENCODER_DETENTS = 16
 FPC_PLUGIN_NAME = "FPC"
 FPC_PARAM_COLOR = 2        # plugins.getPadInfo paramIndex: 0 count, 1 semitone, 2 colour
 
-# --- control layout: pad index = row * 4 + column, row 0 at the top ----------
+# --- control layout: pad index = row * 4 + column, row 0 at the BOTTOM ------
+# Same order as the case print and the Sampler grid: pad 0 = bottom-left (PAD 1),
+# pad 15 = top-right (PAD 16). Transport is the bottom row, mutes the top two.
 
 CTRL_PLAY, CTRL_STOP, CTRL_RECORD, CTRL_LOOP_MODE = 0, 1, 2, 3
 CTRL_PATTERN_PREV, CTRL_PATTERN_NEXT, CTRL_METRONOME, CTRL_UNDO = 4, 5, 6, 7
