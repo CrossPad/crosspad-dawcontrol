@@ -72,7 +72,9 @@ ENCODER_DETENTS = 16
 
 DRUM_RACK_PADS = 128       # RackDevice.drum_pads: one per note, index = note
 
-# --- control layout: pad index = row * 4 + column, row 0 at the top ----------
+# --- control layout: pad index = row * 4 + column, row 0 at the BOTTOM ------
+# Same order as the case print and the Sampler grid: pad 0 = bottom-left (PAD 1),
+# pad 15 = top-right (PAD 16). Transport is the bottom row, mutes the top two.
 
 CTRL_PLAY, CTRL_STOP, CTRL_RECORD, CTRL_LOOP = 0, 1, 2, 3
 CTRL_TRACK_PREV, CTRL_TRACK_NEXT, CTRL_METRONOME, CTRL_UNDO = 4, 5, 6, 7
