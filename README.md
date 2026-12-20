@@ -132,13 +132,16 @@ beat indicator. Encoder scrolls the channel rack selection, its switch is
 play/pause. Hits are lit on the board by the pad itself; FL does not need to
 echo them.
 
-Control layout (double tap the case), row 0 at the top, LEDs lit by state:
+Control layout (double tap the case), LEDs lit by state. Row 0 is the
+**bottom** row, the one printed `PAD 1 2 3 4` on the case (pad index =
+row × 4 + column, bottom-left = pad 0 = PAD 1, the same order as the
+Sampler's grid); the transport sits under your hands, the mutes on top:
 
 | row | pads |
 |---|---|
-| 0 | **Play/Pause** (green) · **Stop** (red) · **Record** (red) · **Loop mode** pattern/song (yellow when song) |
-| 1 | **Pattern −** · **Pattern +** (blue) · **Metronome** (white when on, blinks with the beat; press its right edge — so only that half of the pad is loaded — and the tempo runs up, left edge down, 10 BPM/s, up to 4× after a second; a finger covering both halves reads as the middle; letting go after a long run lands on the nearest multiple of 5, after a short one on the whole BPM reached; a press in the middle toggles it) · **Undo** (purple) |
-| 2–3 | **Mute** channel rack channels 1–8: the channel's colour, as bright as its mixer track's meter right now (8 steps, refreshed from `OnIdle`), a glimmer when muted |
+| 0 (bottom, PAD 1–4) | **Play/Pause** (green) · **Stop** (red) · **Record** (red) · **Loop mode** pattern/song (yellow when song) |
+| 1 (PAD 5–8) | **Pattern −** · **Pattern +** (blue) · **Metronome** (white when on, blinks with the beat; press its right edge — so only that half of the pad is loaded — and the tempo runs up, left edge down, 10 BPM/s, up to 4× after a second; a finger covering both halves reads as the middle; letting go after a long run lands on the nearest multiple of 5, after a short one on the whole BPM reached; a press in the middle toggles it) · **Undo** (purple) |
+| 2–3 (PAD 9–16, top two rows) | **Mute** channel rack channels 1–8 (PAD 9 = channel 1, PAD 16 = channel 8): the channel's colour, as bright as its mixer track's meter right now (8 steps, refreshed from `OnIdle`), a glimmer when muted |
 
 ### USB audio under Wine
 
@@ -159,7 +162,7 @@ a Drum Rack's first sixteen pads from C1 (note 36), each lit in its chain's
 colour (an empty pad dark, a muted one a glimmer), any other track in the
 track's colour. Rows: the track name, the highlighted clip (or the selected
 scene) and the tempo; transport and the beat follow Live's. Control layout
-(double tap): play/stop, stop, arrangement record, loop / previous track,
+(double tap), bottom row up: play/stop, stop, arrangement record, loop / previous track,
 next track, metronome (hold and roll the finger to move the tempo), undo /
 mutes for tracks 1-8, lit as loud as each track plays. The encoder selects
 tracks (CC 1 and 64 are taken by the script, so they never reach the
@@ -192,7 +195,7 @@ stays as it was — and lets go when the selection moves or the script stops.
 script: the pads play the selected track, painted in its colour; the rows are
 the track name, the region (or marker, or project) under the play cursor and
 the tempo; transport and the beat follow the play state. Control layout
-(double tap): play, stop, record, repeat / previous track, next track,
+(double tap), bottom row up: play, stop, record, repeat / previous track, next track,
 metronome (hold and roll the finger to move the tempo), undo / mutes for
 tracks 1-8, lit as loud as each track plays. The encoder selects tracks, its
 switch plays.

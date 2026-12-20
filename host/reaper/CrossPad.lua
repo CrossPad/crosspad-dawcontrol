@@ -76,7 +76,9 @@ local DEVICE_MATCHES = { "virmidi", "crosspad" }
 local NO_DEVICE_RETRY_S = 2.0
 local DEVIDX_MASK = 0xFFFF    -- MIDI_GetRecentInputEvent's devIdx carries flags above the index
 
--- --- control layout: pad index = row * 4 + column, row 0 at the top ---------
+-- --- control layout: pad index = row * 4 + column, row 0 at the BOTTOM -----
+-- Same order as the case print and the Sampler grid: pad 0 = bottom-left (PAD 1),
+-- pad 15 = top-right (PAD 16). Transport is the bottom row, mutes the top two.
 
 local CTRL_PLAY, CTRL_STOP, CTRL_RECORD, CTRL_REPEAT = 0, 1, 2, 3
 local CTRL_TRACK_PREV, CTRL_TRACK_NEXT, CTRL_METRONOME, CTRL_UNDO = 4, 5, 6, 7
