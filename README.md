@@ -252,3 +252,15 @@ Requires crosspad-core ≥ 1.13.0 (`CROSSPAD_CMD_DAW`, `IMidiOutput::sendSysEx`,
 ## License
 
 GPL-3.0-or-later — see [LICENSE](LICENSE).
+
+## Changelog
+
+- **0.5.1**: fix: a host colour of black paints the pad dark; new icon
+- **0.5.0**: Ableton Live MIDI Remote Script
+- **0.4.3**: docs: README names the supported DAWs
+- **0.4.2**: maintenance
+- **0.4.1**: fix: builds on Windows
+- **0.4.0**: launch the DAW from the board; REAPER script; tempo from the metronome pad
+- **0.3.0**: control layout on a double tap of the case
+- **0.2.0**: host and firmware status rows
+- **0.1.0**: first version: pads to the DAW, LEDs and transport back; FL Studio script
