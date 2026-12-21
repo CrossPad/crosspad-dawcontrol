@@ -1,12 +1,12 @@
 {
     "name": "crosspad-dawcontrol",
-    "version": "0.5.1",
+    "version": "0.6.0",
     "license": "GPL-3.0-or-later",
     "description": "DAW controller surface: pads play the DAW, the DAW lights the pads and fills the screen (FL Studio, Ableton Live, REAPER)",
     "keywords": ["crosspad", "dawcontrol", "lvgl", "pad"],
     "dependencies": {
         "crosspad-core": ">=1.70.0,<3.0.0",
-        "crosspad-gui": ">=1.28.0,<3.0.0"
+        "crosspad-gui": ">=2.25.0,<3.0.0"
     },
     "build": {
         "appLibrary": true
