@@ -9,6 +9,7 @@
  */
 
 #include "crosspad-dawcontrol/DawControlApp.hpp"
+#include "crosspad-gui/design/cp_scale.h"
 #include "crosspad-dawcontrol/DawControlPadLogic.hpp"
 #include "crosspad-dawcontrol/DawControlState.hpp"
 #include "crosspad-dawcontrol/DawProtocol.hpp"
@@ -450,9 +451,9 @@ void usb_audio_cb(lv_event_t*)
 lv_obj_t* make_small_button(lv_obj_t* parent, const char* text, lv_event_cb_t cb, void* user)
 {
     lv_obj_t* btn = lv_button_create(parent);
-    lv_obj_set_height(btn, 24);
+    lv_obj_set_height(btn, CP_S(24));
     lv_obj_set_flex_grow(btn, 1);
-    lv_obj_set_style_pad_all(btn, 2, 0);
+    lv_obj_set_style_pad_all(btn, CP_S(2), 0);
     lv_obj_set_style_shadow_width(btn, 0, 0);
     lv_obj_add_event_cb(btn, cb, LV_EVENT_CLICKED, user);
     lv_obj_t* l = lv_label_create(btn);
@@ -470,11 +471,11 @@ void make_audio_bar(lv_obj_t* parent)
     if (!platform.audioRouteSupported() && !platform.usbAudioSupported()) return;
     lv_obj_t* bar = lv_obj_create(parent);
     lv_obj_set_width(bar, LV_PCT(100));
-    lv_obj_set_height(bar, 30);
+    lv_obj_set_height(bar, CP_S(30));
     lv_obj_set_style_bg_opa(bar, LV_OPA_TRANSP, 0);
     lv_obj_set_style_border_width(bar, 0, 0);
     lv_obj_set_style_pad_all(bar, 0, 0);
-    lv_obj_set_style_pad_column(bar, 4, 0);
+    lv_obj_set_style_pad_column(bar, CP_S(4), 0);
     lv_obj_set_flex_flow(bar, LV_FLEX_FLOW_ROW);
     lv_obj_remove_flag(bar, LV_OBJ_FLAG_SCROLLABLE);
     if (platform.audioRouteSupported()) {
@@ -493,11 +494,11 @@ void make_launch_bar(lv_obj_t* parent)
 {
     s_launchBar = lv_obj_create(parent);
     lv_obj_set_width(s_launchBar, LV_PCT(100));
-    lv_obj_set_height(s_launchBar, 30);
+    lv_obj_set_height(s_launchBar, CP_S(30));
     lv_obj_set_style_bg_opa(s_launchBar, LV_OPA_TRANSP, 0);
     lv_obj_set_style_border_width(s_launchBar, 0, 0);
     lv_obj_set_style_pad_all(s_launchBar, 0, 0);
-    lv_obj_set_style_pad_column(s_launchBar, 4, 0);
+    lv_obj_set_style_pad_column(s_launchBar, CP_S(4), 0);
     lv_obj_set_flex_flow(s_launchBar, LV_FLEX_FLOW_ROW);
     lv_obj_remove_flag(s_launchBar, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_add_flag(s_launchBar, LV_OBJ_FLAG_HIDDEN);
@@ -538,26 +539,26 @@ lv_obj_t* DawControl_create(lv_obj_t* parent, App* app)
     lv_obj_set_size(s_root, LV_PCT(100), LV_PCT(100));
     lv_obj_set_style_bg_color(s_root, lv_color_hex(0x0a0e14), 0);
     lv_obj_set_style_border_width(s_root, 0, 0);
-    lv_obj_set_style_pad_all(s_root, 6, 0);
+    lv_obj_set_style_pad_all(s_root, CP_S(6), 0);
     lv_obj_set_flex_flow(s_root, LV_FLEX_FLOW_COLUMN);
-    lv_obj_set_style_pad_row(s_root, 4, 0);
+    lv_obj_set_style_pad_row(s_root, CP_S(4), 0);
     lv_obj_remove_flag(s_root, LV_OBJ_FLAG_SCROLLABLE);
 
     // -- title bar: Back, name, beat dot --
     lv_obj_t* bar = lv_obj_create(s_root);
     lv_obj_set_width(bar, LV_PCT(100));
-    lv_obj_set_height(bar, 30);
+    lv_obj_set_height(bar, CP_S(30));
     lv_obj_set_style_bg_opa(bar, LV_OPA_TRANSP, 0);
     lv_obj_set_style_border_width(bar, 0, 0);
     lv_obj_set_style_pad_all(bar, 0, 0);
-    lv_obj_set_style_pad_column(bar, 8, 0);
+    lv_obj_set_style_pad_column(bar, CP_S(8), 0);
     lv_obj_set_flex_flow(bar, LV_FLEX_FLOW_ROW);
     lv_obj_set_flex_align(bar, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER,
                           LV_FLEX_ALIGN_CENTER);
     lv_obj_remove_flag(bar, LV_OBJ_FLAG_SCROLLABLE);
 
     lv_obj_t* backBtn = lv_button_create(bar);
-    lv_obj_set_size(backBtn, 62, 26);
+    lv_obj_set_size(backBtn, CP_S(62), CP_S(26));
     lv_obj_add_event_cb(backBtn, back_cb, LV_EVENT_CLICKED, app);
     lv_obj_t* backLabel = lv_label_create(backBtn);
     lv_label_set_text(backLabel, LV_SYMBOL_LEFT " Back");
@@ -569,7 +570,7 @@ lv_obj_t* DawControl_create(lv_obj_t* parent, App* app)
     lv_obj_set_flex_grow(title, 1);
 
     s_beatDot = lv_obj_create(bar);
-    lv_obj_set_size(s_beatDot, 18, 18);
+    lv_obj_set_size(s_beatDot, CP_S(18), CP_S(18));
     lv_obj_set_style_radius(s_beatDot, LV_RADIUS_CIRCLE, 0);
     lv_obj_set_style_bg_color(s_beatDot, kBeatOff, 0);
     lv_obj_set_style_border_width(s_beatDot, 0, 0);
