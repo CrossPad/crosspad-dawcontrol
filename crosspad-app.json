@@ -1,7 +1,7 @@
 {
   "name": "DAW Control",
   "id": "dawcontrol",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "DAW controller surface: pads play the DAW, the DAW lights the pads and fills the screen (FL Studio, Ableton Live, REAPER)",
   "category": "tools",
   "icon": "dawcontrol.png",
@@ -9,9 +9,10 @@
   "platforms": ["esp-idf", "pc"],
   "requires": {
     "crosspad-core": ">=1.70.0,<3.0.0",
-    "crosspad-gui": ">=1.28.0,<3.0.0"
+    "crosspad-gui": ">=2.25.0,<3.0.0"
   },
   "changelog": [
+    "0.6.0: its lengths go through crosspad-gui's UI scale (CP_S / cp_unscale), so the PC simulator draws it at its window's own resolution (--hires); nothing changes at 320x240. Requires gui 2.25.",
     "0.5.0: Ableton Live MIDI Remote Script (host/ableton/CrossPad/, Live 11+): pads play the selected track, armed implicitly, Drum Rack pad colours, track/clip/tempo rows, transport and beat; control layout with transport, track select, metronome tempo, undo and eight meter-lit mutes; the encoder selects tracks",
     "0.4.3: registry description and README name the DAWs with a host script today (FL Studio, REAPER); Ableton Live is coming, not ready",
     "0.4.2: the host status comes from crosspad-gui (platformStatus()) instead of a global every platform had to define; the double-tap toggle reaches LVGL through postToGui(); a root deleted before the app's teardown is handled (gui 2.0 calls destroy with none); builds on core 1.70+/gui 1.28+ and on core/gui 2.x (>=1.70.0,<3.0.0 and >=1.28.0,<3.0.0) for the merge window",

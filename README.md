@@ -255,6 +255,7 @@ GPL-3.0-or-later — see [LICENSE](LICENSE).
 
 ## Changelog
 
+- **0.6.0**: sharp at any window size on the PC simulator (`--hires`)
 - **0.5.1**: fix: a host colour of black paints the pad dark; new icon
 - **0.5.0**: Ableton Live MIDI Remote Script
 - **0.4.3**: docs: README names the supported DAWs

@@ -9,6 +9,8 @@
  */
 
 #include "crosspad-dawcontrol/DawControlApp.hpp"
+#include "crosspad-gui/design/cp_scale.h"
+#include "crosspad-gui/components/nav_group.h"
 #include "crosspad-dawcontrol/DawControlPadLogic.hpp"
 #include "crosspad-dawcontrol/DawControlState.hpp"
 #include "crosspad-dawcontrol/DawProtocol.hpp"
@@ -45,13 +47,6 @@
 #if CROSSPAD_GUI_VERSION_MAJOR < 2
 // crosspad-gui 1.x has no platformStatus(): each platform defines this global.
 extern crosspad::CrosspadStatus status;
-#endif
-
-#ifdef ESP_PLATFORM
-extern "C" {
-  extern lv_indev_t* indev_encoderTop;
-}
-#define DAWCONTROL_USE_ENCODER 1
 #endif
 
 namespace {
@@ -99,10 +94,7 @@ lv_obj_t* s_launchBtns[kLaunchableCount] = {};
 uint8_t s_launchingDaw = dawcontrol::kDawOther;   // pressed, not yet up
 int64_t s_launchingSinceUs = 0;
 
-#ifdef DAWCONTROL_USE_ENCODER
 lv_group_t* s_encGroup = nullptr;
-lv_group_t* s_prevEncGroup = nullptr;
-#endif
 
 const lv_color_t kAccent = lv_color_hex(0x7ec8e3);
 const lv_color_t kDim = lv_color_hex(0x506070);
@@ -450,17 +442,15 @@ void usb_audio_cb(lv_event_t*)
 lv_obj_t* make_small_button(lv_obj_t* parent, const char* text, lv_event_cb_t cb, void* user)
 {
     lv_obj_t* btn = lv_button_create(parent);
-    lv_obj_set_height(btn, 24);
+    lv_obj_set_height(btn, CP_S(24));
     lv_obj_set_flex_grow(btn, 1);
-    lv_obj_set_style_pad_all(btn, 2, 0);
+    lv_obj_set_style_pad_all(btn, CP_S(2), 0);
     lv_obj_set_style_shadow_width(btn, 0, 0);
     lv_obj_add_event_cb(btn, cb, LV_EVENT_CLICKED, user);
     lv_obj_t* l = lv_label_create(btn);
     lv_label_set_text(l, text);
     lv_obj_center(l);
-#ifdef DAWCONTROL_USE_ENCODER
     if (s_encGroup) lv_group_add_obj(s_encGroup, btn);
-#endif
     return btn;
 }
 
@@ -470,11 +460,11 @@ void make_audio_bar(lv_obj_t* parent)
     if (!platform.audioRouteSupported() && !platform.usbAudioSupported()) return;
     lv_obj_t* bar = lv_obj_create(parent);
     lv_obj_set_width(bar, LV_PCT(100));
-    lv_obj_set_height(bar, 30);
+    lv_obj_set_height(bar, CP_S(30));
     lv_obj_set_style_bg_opa(bar, LV_OPA_TRANSP, 0);
     lv_obj_set_style_border_width(bar, 0, 0);
     lv_obj_set_style_pad_all(bar, 0, 0);
-    lv_obj_set_style_pad_column(bar, 4, 0);
+    lv_obj_set_style_pad_column(bar, CP_S(4), 0);
     lv_obj_set_flex_flow(bar, LV_FLEX_FLOW_ROW);
     lv_obj_remove_flag(bar, LV_OBJ_FLAG_SCROLLABLE);
     if (platform.audioRouteSupported()) {
@@ -493,11 +483,11 @@ void make_launch_bar(lv_obj_t* parent)
 {
     s_launchBar = lv_obj_create(parent);
     lv_obj_set_width(s_launchBar, LV_PCT(100));
-    lv_obj_set_height(s_launchBar, 30);
+    lv_obj_set_height(s_launchBar, CP_S(30));
     lv_obj_set_style_bg_opa(s_launchBar, LV_OPA_TRANSP, 0);
     lv_obj_set_style_border_width(s_launchBar, 0, 0);
     lv_obj_set_style_pad_all(s_launchBar, 0, 0);
-    lv_obj_set_style_pad_column(s_launchBar, 4, 0);
+    lv_obj_set_style_pad_column(s_launchBar, CP_S(4), 0);
     lv_obj_set_flex_flow(s_launchBar, LV_FLEX_FLOW_ROW);
     lv_obj_remove_flag(s_launchBar, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_add_flag(s_launchBar, LV_OBJ_FLAG_HIDDEN);
@@ -528,36 +518,32 @@ void dawcontrol::snapshot(StateSnapshot& out)
 
 lv_obj_t* DawControl_create(lv_obj_t* parent, App* app)
 {
-#ifdef DAWCONTROL_USE_ENCODER
-    if (indev_encoderTop) s_prevEncGroup = lv_indev_get_group(indev_encoderTop);
-    if (!s_encGroup) s_encGroup = lv_group_create();
-    if (indev_encoderTop) lv_indev_set_group(indev_encoderTop, s_encGroup);
-#endif
+    s_encGroup = crosspad_gui::nav_group_open();
 
     s_root = lv_obj_create(parent);
     lv_obj_set_size(s_root, LV_PCT(100), LV_PCT(100));
     lv_obj_set_style_bg_color(s_root, lv_color_hex(0x0a0e14), 0);
     lv_obj_set_style_border_width(s_root, 0, 0);
-    lv_obj_set_style_pad_all(s_root, 6, 0);
+    lv_obj_set_style_pad_all(s_root, CP_S(6), 0);
     lv_obj_set_flex_flow(s_root, LV_FLEX_FLOW_COLUMN);
-    lv_obj_set_style_pad_row(s_root, 4, 0);
+    lv_obj_set_style_pad_row(s_root, CP_S(4), 0);
     lv_obj_remove_flag(s_root, LV_OBJ_FLAG_SCROLLABLE);
 
     // -- title bar: Back, name, beat dot --
     lv_obj_t* bar = lv_obj_create(s_root);
     lv_obj_set_width(bar, LV_PCT(100));
-    lv_obj_set_height(bar, 30);
+    lv_obj_set_height(bar, CP_S(30));
     lv_obj_set_style_bg_opa(bar, LV_OPA_TRANSP, 0);
     lv_obj_set_style_border_width(bar, 0, 0);
     lv_obj_set_style_pad_all(bar, 0, 0);
-    lv_obj_set_style_pad_column(bar, 8, 0);
+    lv_obj_set_style_pad_column(bar, CP_S(8), 0);
     lv_obj_set_flex_flow(bar, LV_FLEX_FLOW_ROW);
     lv_obj_set_flex_align(bar, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER,
                           LV_FLEX_ALIGN_CENTER);
     lv_obj_remove_flag(bar, LV_OBJ_FLAG_SCROLLABLE);
 
     lv_obj_t* backBtn = lv_button_create(bar);
-    lv_obj_set_size(backBtn, 62, 26);
+    lv_obj_set_size(backBtn, CP_S(62), CP_S(26));
     lv_obj_add_event_cb(backBtn, back_cb, LV_EVENT_CLICKED, app);
     lv_obj_t* backLabel = lv_label_create(backBtn);
     lv_label_set_text(backLabel, LV_SYMBOL_LEFT " Back");
@@ -569,18 +555,16 @@ lv_obj_t* DawControl_create(lv_obj_t* parent, App* app)
     lv_obj_set_flex_grow(title, 1);
 
     s_beatDot = lv_obj_create(bar);
-    lv_obj_set_size(s_beatDot, 18, 18);
+    lv_obj_set_size(s_beatDot, CP_S(18), CP_S(18));
     lv_obj_set_style_radius(s_beatDot, LV_RADIUS_CIRCLE, 0);
     lv_obj_set_style_bg_color(s_beatDot, kBeatOff, 0);
     lv_obj_set_style_border_width(s_beatDot, 0, 0);
     lv_obj_remove_flag(s_beatDot, LV_OBJ_FLAG_SCROLLABLE);
 
-#ifdef DAWCONTROL_USE_ENCODER
     if (s_encGroup) {
         lv_group_add_obj(s_encGroup, backBtn);
         lv_group_focus_obj(backBtn);
     }
-#endif
 
     // -- what the host says --
     s_hostLabel = make_row(s_root, "", kDim);
@@ -617,11 +601,6 @@ lv_obj_t* DawControl_create(lv_obj_t* parent, App* app)
     if (app) {
         app->setOnShow([](lv_obj_t*) {
             if (s_timer) lv_timer_resume(s_timer);
-#ifdef DAWCONTROL_USE_ENCODER
-            if (indev_encoderTop && s_encGroup) {
-                lv_indev_set_group(indev_encoderTop, s_encGroup);
-            }
-#endif
             // A host script that was already running re-syncs on this:
             // it resends colours, text and transport on any hello.
             dawcontrol::sendHello(crosspad::getMidiOutput(), s_screen,
@@ -629,11 +608,6 @@ lv_obj_t* DawControl_create(lv_obj_t* parent, App* app)
         });
         app->setOnHide([](lv_obj_t*) {
             if (s_timer) lv_timer_pause(s_timer);
-#ifdef DAWCONTROL_USE_ENCODER
-            if (indev_encoderTop && s_prevEncGroup) {
-                lv_indev_set_group(indev_encoderTop, s_prevEncGroup);
-            }
-#endif
         });
     }
 
@@ -682,16 +656,7 @@ void DawControl_destroy(lv_obj_t* root)
     s_root = nullptr;
     s_beatTicksLeft = 0;
 
-#ifdef DAWCONTROL_USE_ENCODER
-    if (indev_encoderTop && s_prevEncGroup) {
-        lv_indev_set_group(indev_encoderTop, s_prevEncGroup);
-    }
-    if (s_encGroup) {
-        lv_group_delete(s_encGroup);
-        s_encGroup = nullptr;
-    }
-    s_prevEncGroup = nullptr;
-#endif
+    crosspad_gui::nav_group_close(s_encGroup);
 
     if (root) lv_obj_delete_async(root);
 }
