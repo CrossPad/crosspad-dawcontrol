@@ -10,6 +10,7 @@
 
 #include "crosspad-dawcontrol/DawControlApp.hpp"
 #include "crosspad-gui/design/cp_scale.h"
+#include "crosspad-gui/components/nav_group.h"
 #include "crosspad-dawcontrol/DawControlPadLogic.hpp"
 #include "crosspad-dawcontrol/DawControlState.hpp"
 #include "crosspad-dawcontrol/DawProtocol.hpp"
@@ -46,13 +47,6 @@
 #if CROSSPAD_GUI_VERSION_MAJOR < 2
 // crosspad-gui 1.x has no platformStatus(): each platform defines this global.
 extern crosspad::CrosspadStatus status;
-#endif
-
-#ifdef ESP_PLATFORM
-extern "C" {
-  extern lv_indev_t* indev_encoderTop;
-}
-#define DAWCONTROL_USE_ENCODER 1
 #endif
 
 namespace {
@@ -100,10 +94,7 @@ lv_obj_t* s_launchBtns[kLaunchableCount] = {};
 uint8_t s_launchingDaw = dawcontrol::kDawOther;   // pressed, not yet up
 int64_t s_launchingSinceUs = 0;
 
-#ifdef DAWCONTROL_USE_ENCODER
 lv_group_t* s_encGroup = nullptr;
-lv_group_t* s_prevEncGroup = nullptr;
-#endif
 
 const lv_color_t kAccent = lv_color_hex(0x7ec8e3);
 const lv_color_t kDim = lv_color_hex(0x506070);
@@ -459,9 +450,7 @@ lv_obj_t* make_small_button(lv_obj_t* parent, const char* text, lv_event_cb_t cb
     lv_obj_t* l = lv_label_create(btn);
     lv_label_set_text(l, text);
     lv_obj_center(l);
-#ifdef DAWCONTROL_USE_ENCODER
     if (s_encGroup) lv_group_add_obj(s_encGroup, btn);
-#endif
     return btn;
 }
 
@@ -529,11 +518,7 @@ void dawcontrol::snapshot(StateSnapshot& out)
 
 lv_obj_t* DawControl_create(lv_obj_t* parent, App* app)
 {
-#ifdef DAWCONTROL_USE_ENCODER
-    if (indev_encoderTop) s_prevEncGroup = lv_indev_get_group(indev_encoderTop);
-    if (!s_encGroup) s_encGroup = lv_group_create();
-    if (indev_encoderTop) lv_indev_set_group(indev_encoderTop, s_encGroup);
-#endif
+    s_encGroup = crosspad_gui::nav_group_open();
 
     s_root = lv_obj_create(parent);
     lv_obj_set_size(s_root, LV_PCT(100), LV_PCT(100));
@@ -576,12 +561,10 @@ lv_obj_t* DawControl_create(lv_obj_t* parent, App* app)
     lv_obj_set_style_border_width(s_beatDot, 0, 0);
     lv_obj_remove_flag(s_beatDot, LV_OBJ_FLAG_SCROLLABLE);
 
-#ifdef DAWCONTROL_USE_ENCODER
     if (s_encGroup) {
         lv_group_add_obj(s_encGroup, backBtn);
         lv_group_focus_obj(backBtn);
     }
-#endif
 
     // -- what the host says --
     s_hostLabel = make_row(s_root, "", kDim);
@@ -618,11 +601,6 @@ lv_obj_t* DawControl_create(lv_obj_t* parent, App* app)
     if (app) {
         app->setOnShow([](lv_obj_t*) {
             if (s_timer) lv_timer_resume(s_timer);
-#ifdef DAWCONTROL_USE_ENCODER
-            if (indev_encoderTop && s_encGroup) {
-                lv_indev_set_group(indev_encoderTop, s_encGroup);
-            }
-#endif
             // A host script that was already running re-syncs on this:
             // it resends colours, text and transport on any hello.
             dawcontrol::sendHello(crosspad::getMidiOutput(), s_screen,
@@ -630,11 +608,6 @@ lv_obj_t* DawControl_create(lv_obj_t* parent, App* app)
         });
         app->setOnHide([](lv_obj_t*) {
             if (s_timer) lv_timer_pause(s_timer);
-#ifdef DAWCONTROL_USE_ENCODER
-            if (indev_encoderTop && s_prevEncGroup) {
-                lv_indev_set_group(indev_encoderTop, s_prevEncGroup);
-            }
-#endif
         });
     }
 
@@ -683,16 +656,7 @@ void DawControl_destroy(lv_obj_t* root)
     s_root = nullptr;
     s_beatTicksLeft = 0;
 
-#ifdef DAWCONTROL_USE_ENCODER
-    if (indev_encoderTop && s_prevEncGroup) {
-        lv_indev_set_group(indev_encoderTop, s_prevEncGroup);
-    }
-    if (s_encGroup) {
-        lv_group_delete(s_encGroup);
-        s_encGroup = nullptr;
-    }
-    s_prevEncGroup = nullptr;
-#endif
+    crosspad_gui::nav_group_close(s_encGroup);
 
     if (root) lv_obj_delete_async(root);
 }
